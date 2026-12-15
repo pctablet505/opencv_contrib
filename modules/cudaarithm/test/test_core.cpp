@@ -599,6 +599,42 @@ INSTANTIATE_TEST_CASE_P(CUDA_Arithm, CopyMakeBorder, testing::Combine(
     ALL_BORDER_TYPES,
     WHOLE_SUBMAT));
 
+// a border wider than the image reflects as often as needed, as cv::copyMakeBorder does
+PARAM_TEST_CASE(CopyMakeBorderWide, cv::cuda::DeviceInfo, cv::Size, BorderType)
+{
+    cv::cuda::DeviceInfo devInfo;
+    cv::Size size;
+    int borderType;
+
+    virtual void SetUp()
+    {
+        devInfo = GET_PARAM(0);
+        size = GET_PARAM(1);
+        borderType = GET_PARAM(2);
+
+        cv::cuda::setDevice(devInfo.deviceID());
+    }
+};
+
+CUDA_TEST_P(CopyMakeBorderWide, Accuracy)
+{
+    cv::Mat src = randomMat(size, CV_8UC1);
+    cv::Scalar val = cv::Scalar::all(3);
+
+    cv::cuda::GpuMat dst;
+    cv::cuda::copyMakeBorder(loadMat(src), dst, 7, 9, 11, 13, borderType, val);
+
+    cv::Mat dst_gold;
+    cv::copyMakeBorder(src, dst_gold, 7, 9, 11, 13, borderType, val);
+
+    EXPECT_MAT_NEAR(dst_gold, dst, 0.0);
+}
+
+INSTANTIATE_TEST_CASE_P(CUDA_Arithm, CopyMakeBorderWide, testing::Combine(
+    ALL_DEVICES,
+    testing::Values(cv::Size(5, 3), cv::Size(1, 4)),
+    ALL_BORDER_TYPES));
+
 
 }} // namespace
 #endif // HAVE_CUDA

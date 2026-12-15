@@ -136,12 +136,12 @@ namespace
 
         static const func_t nearest_funcs[] =
         {
-            warpAffineImpl<unsigned char, NearestInterpolator>,
-            warpAffineImpl<signed char, NearestInterpolator>,
-            warpAffineImpl<unsigned short, NearestInterpolator>,
-            warpAffineImpl<short, NearestInterpolator>,
-            warpAffineImpl<int, NearestInterpolator>,
-            warpAffineImpl<float, NearestInterpolator>
+            warpAffineImpl<unsigned char, NearestRoundInterpolator>,
+            warpAffineImpl<signed char, NearestRoundInterpolator>,
+            warpAffineImpl<unsigned short, NearestRoundInterpolator>,
+            warpAffineImpl<short, NearestRoundInterpolator>,
+            warpAffineImpl<int, NearestRoundInterpolator>,
+            warpAffineImpl<float, NearestRoundInterpolator>
         };
 
         static const func_t linear_funcs[] =
@@ -307,6 +307,43 @@ INSTANTIATE_TEST_CASE_P(CUDA_Warping, WarpAffineNPP, testing::Combine(
     DIRECT_INVERSE,
     testing::Values(Interpolation(cv::INTER_NEAREST), Interpolation(cv::INTER_LINEAR), Interpolation(cv::INTER_CUBIC))));
 
+// INTER_NEAREST reads the pixel at the rounded source coordinate, as cv::warpAffine does. The CPU
+// quantizes coordinates to 1/1024, which flips the rounding of the rare one that close to a half pixel.
+PARAM_TEST_CASE(WarpAffineNearest, cv::cuda::DeviceInfo, BorderType)
+{
+    cv::cuda::DeviceInfo devInfo;
+    int borderType;
+
+    virtual void SetUp()
+    {
+        devInfo = GET_PARAM(0);
+        borderType = GET_PARAM(1);
+
+        cv::cuda::setDevice(devInfo.deviceID());
+    }
+};
+
+CUDA_TEST_P(WarpAffineNearest, MatchesCpu)
+{
+    const cv::Size size(160, 120);
+    cv::Mat src = randomMat(size, CV_8UC1);
+    cv::Mat M = createTransformMatrix(size, CV_PI / 3);
+    cv::Scalar val = cv::Scalar::all(7);
+
+    cv::cuda::GpuMat dst;
+    cv::cuda::warpAffine(loadMat(src), dst, M, size, cv::INTER_NEAREST, borderType, val);
+
+    cv::Mat dst_cpu;
+    cv::warpAffine(src, dst_cpu, M, size, cv::INTER_NEAREST, borderType, val);
+
+    cv::Mat differ;
+    cv::compare(dst_cpu, cv::Mat(dst), differ, cv::CMP_NE);
+    EXPECT_LE(cv::countNonZero(differ), size.area() / 100);
+}
+
+INSTANTIATE_TEST_CASE_P(CUDA_Warping, WarpAffineNearest, testing::Combine(
+    ALL_DEVICES,
+    ALL_BORDER_TYPES));
 
 }} // namespace
 #endif // HAVE_CUDA

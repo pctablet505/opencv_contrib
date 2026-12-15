@@ -139,12 +139,12 @@ namespace
 
         static const func_t nearest_funcs[] =
         {
-            warpPerspectiveImpl<unsigned char, NearestInterpolator>,
-            warpPerspectiveImpl<signed char, NearestInterpolator>,
-            warpPerspectiveImpl<unsigned short, NearestInterpolator>,
-            warpPerspectiveImpl<short, NearestInterpolator>,
-            warpPerspectiveImpl<int, NearestInterpolator>,
-            warpPerspectiveImpl<float, NearestInterpolator>
+            warpPerspectiveImpl<unsigned char, NearestRoundInterpolator>,
+            warpPerspectiveImpl<signed char, NearestRoundInterpolator>,
+            warpPerspectiveImpl<unsigned short, NearestRoundInterpolator>,
+            warpPerspectiveImpl<short, NearestRoundInterpolator>,
+            warpPerspectiveImpl<int, NearestRoundInterpolator>,
+            warpPerspectiveImpl<float, NearestRoundInterpolator>
         };
 
         static const func_t linear_funcs[] =

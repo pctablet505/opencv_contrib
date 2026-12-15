@@ -62,6 +62,16 @@ template <typename T> struct NearestInterpolator
     }
 };
 
+// cv::warpAffine, cv::warpPerspective and cv::remap read the pixel at the rounded source coordinate
+// (cv::resize floors it: NearestInterpolator)
+template <typename T> struct NearestRoundInterpolator
+{
+    static T getValue(const cv::Mat& src, float y, float x, int c, int border_type, cv::Scalar borderVal = cv::Scalar())
+    {
+        return readVal<T>(src, cvRound(y), cvRound(x), c, border_type, borderVal);
+    }
+};
+
 template <typename T> struct LinearInterpolator
 {
     static T getValue(const cv::Mat& src, float y, float x, int c, int border_type, cv::Scalar borderVal = cv::Scalar())

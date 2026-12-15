@@ -142,17 +142,27 @@ __host__ BrdBase<BrdReplicate, typename PtrTraits<SrcPtr>::ptr_type> brdReplicat
 
 // BrdReflect101
 
+// cv::borderInterpolate() for the reflections: a coordinate any distance outside [0, len) reflects as
+// often as needed (a single reflection is wrong once |i| reaches len: borders wider than the image)
 struct BrdReflect101
 {
+    __device__ __forceinline__ static int idx(int i, int len)
+    {
+        if (len <= 1)
+            return 0;
+        const int period = 2 * (len - 1);
+        const int m = ::abs(i) % period;
+        return m < len ? m : period - m;
+    }
+
     __device__ __forceinline__ static int idx_low(int i, int len)
     {
-        return ::abs(i) % len;
+        return idx(i, len);
     }
 
     __device__ __forceinline__ static int idx_high(int i, int len)
     {
-        const int last_ind = len - 1;
-        return ::abs(last_ind - ::abs(last_ind - i)) % len;
+        return idx(i, len);
     }
 };
 
@@ -170,15 +180,21 @@ __host__ BrdBase<BrdReflect101, typename PtrTraits<SrcPtr>::ptr_type> brdReflect
 
 struct BrdReflect
 {
+    __device__ __forceinline__ static int idx(int i, int len)
+    {
+        const int period = 2 * len;
+        const int m = (i < 0 ? -i - 1 : i) % period;
+        return m < len ? m : period - 1 - m;
+    }
+
     __device__ __forceinline__ static int idx_low(int i, int len)
     {
-        return (::abs(i) - (i < 0)) % len;
+        return idx(i, len);
     }
 
     __device__ __forceinline__ static int idx_high(int i, int len)
     {
-        const int last_ind = len - 1;
-        return (last_ind - ::abs(last_ind - i) + (i > last_ind));
+        return idx(i, len);
     }
 };
 

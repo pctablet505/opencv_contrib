@@ -77,12 +77,12 @@ namespace
 
         static const func_t nearest_funcs[] =
         {
-            remapImpl<unsigned char, NearestInterpolator>,
-            remapImpl<signed char, NearestInterpolator>,
-            remapImpl<unsigned short, NearestInterpolator>,
-            remapImpl<short, NearestInterpolator>,
-            remapImpl<int, NearestInterpolator>,
-            remapImpl<float, NearestInterpolator>
+            remapImpl<unsigned char, NearestRoundInterpolator>,
+            remapImpl<signed char, NearestRoundInterpolator>,
+            remapImpl<unsigned short, NearestRoundInterpolator>,
+            remapImpl<short, NearestRoundInterpolator>,
+            remapImpl<int, NearestRoundInterpolator>,
+            remapImpl<float, NearestRoundInterpolator>
         };
 
         static const func_t linear_funcs[] =
@@ -286,6 +286,89 @@ INSTANTIATE_TEST_CASE_P(CUDA_RemapRelative, RemapRelative, testing::Combine(
                         MatType(CV_32FC1), MatType(CV_32FC3), MatType(CV_32FC4)),
         testing::Values(Interpolation(cv::INTER_NEAREST), Interpolation(cv::INTER_LINEAR), Interpolation(cv::INTER_CUBIC)),
         testing::Values(BorderType(cv::BORDER_REFLECT101), BorderType(cv::BORDER_REPLICATE), BorderType(cv::BORDER_CONSTANT))));
+
+// INTER_NEAREST reads the pixel at the rounded map coordinate, as cv::remap does
+PARAM_TEST_CASE(RemapNearest, cv::cuda::DeviceInfo, BorderType)
+{
+    cv::cuda::DeviceInfo devInfo;
+    int borderType;
+
+    virtual void SetUp()
+    {
+        devInfo = GET_PARAM(0);
+        borderType = GET_PARAM(1);
+
+        cv::cuda::setDevice(devInfo.deviceID());
+    }
+};
+
+CUDA_TEST_P(RemapNearest, MatchesCpu)
+{
+    const cv::Size size(160, 120);
+    cv::Mat src = randomMat(size, CV_8UC1);
+    cv::Mat xmap = randomMat(size, CV_32FC1, -20.0, size.width + 20.0);
+    cv::Mat ymap = randomMat(size, CV_32FC1, -20.0, size.height + 20.0);
+    cv::Scalar val = cv::Scalar::all(7);
+
+    cv::cuda::GpuMat dst;
+    cv::cuda::remap(loadMat(src), dst, loadMat(xmap), loadMat(ymap), cv::INTER_NEAREST, borderType, val);
+
+    cv::Mat dst_cpu;
+    cv::remap(src, dst_cpu, xmap, ymap, cv::INTER_NEAREST, borderType, val);
+
+    cv::Mat differ;
+    cv::compare(dst_cpu, cv::Mat(dst), differ, cv::CMP_NE);
+    EXPECT_LE(cv::countNonZero(differ), size.area() / 100);
+}
+
+INSTANTIATE_TEST_CASE_P(CUDA_Warping, RemapNearest, testing::Combine(
+    ALL_DEVICES,
+    ALL_BORDER_TYPES));
+
+// a coordinate several image lengths outside reflects as often as needed, as cv::remap does
+// (whole-pixel maps, so only the border decides the pixel)
+PARAM_TEST_CASE(RemapFarBorder, cv::cuda::DeviceInfo, BorderType)
+{
+    cv::cuda::DeviceInfo devInfo;
+    int borderType;
+
+    virtual void SetUp()
+    {
+        devInfo = GET_PARAM(0);
+        borderType = GET_PARAM(1);
+
+        cv::cuda::setDevice(devInfo.deviceID());
+    }
+};
+
+CUDA_TEST_P(RemapFarBorder, MatchesCpu)
+{
+    const cv::Size size(7, 5);
+    cv::Mat src = randomMat(size, CV_8UC1);
+    cv::Mat xmap(48, 64, CV_32FC1), ymap(48, 64, CV_32FC1);
+    cv::RNG& rng = cvtest::TS::ptr()->get_rng();
+    for (int y = 0; y < xmap.rows; ++y)
+    {
+        for (int x = 0; x < xmap.cols; ++x)
+        {
+            xmap.at<float>(y, x) = static_cast<float>(rng.uniform(-40, 47));
+            ymap.at<float>(y, x) = static_cast<float>(rng.uniform(-30, 35));
+        }
+    }
+    cv::Scalar val = cv::Scalar::all(7);
+
+    cv::cuda::GpuMat dst;
+    cv::cuda::remap(loadMat(src), dst, loadMat(xmap), loadMat(ymap), cv::INTER_NEAREST, borderType, val);
+
+    cv::Mat dst_cpu;
+    cv::remap(src, dst_cpu, xmap, ymap, cv::INTER_NEAREST, borderType, val);
+
+    EXPECT_MAT_NEAR(dst_cpu, dst, 0.0);
+}
+
+INSTANTIATE_TEST_CASE_P(CUDA_Warping, RemapFarBorder, testing::Combine(
+    ALL_DEVICES,
+    ALL_BORDER_TYPES));
 
 }} // namespace
 #endif // HAVE_CUDA
