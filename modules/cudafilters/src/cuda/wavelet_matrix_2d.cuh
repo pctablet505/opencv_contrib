@@ -896,9 +896,9 @@ public:
             if (h == 0) break;
             BlockT* nsum_p = get_bv_block_cu(h - 1) + nsum_pos;
             WaveletMatrix2dCu5C_ExclusiveSum<CH_NUM, MAX_BLOCK_X, XYIdxT> <<< wm_num, grid_x, 0, main_stream >>> (nsum_buf_test2, nsum_buf_test, nsum_p, buf_byte_div32, bv_block_byte_div32);
-            swap(nsum_buf_test, nsum_buf_test2);
-            swap(now_cu, nxt_cu);
-            swap(buf_idx, nxt_idx);
+            std::swap(nsum_buf_test, nsum_buf_test2);
+            std::swap(now_cu, nxt_cu);
+            std::swap(buf_idx, nxt_idx);
         }
         if constexpr (sizeof(ValT) >= 4) if (h == 16 || (is_same<ValT, uint32_t>::value && h >= 0)) do {
             using SrcT = uint32_t;
@@ -914,9 +914,9 @@ public:
             if (h == 0) break;
             BlockT* nsum_p = get_bv_block_cu(h - 1) + nsum_pos;
             WaveletMatrix2dCu5C_ExclusiveSum<CH_NUM, MAX_BLOCK_X, XYIdxT> <<< wm_num, grid_x, 0, main_stream >>> (nsum_buf_test2, nsum_buf_test, nsum_p, buf_byte_div32, bv_block_byte_div32);
-            swap(nsum_buf_test, nsum_buf_test2);
-            swap(now_cu, nxt_cu);
-            swap(buf_idx, nxt_idx);
+            std::swap(nsum_buf_test, nsum_buf_test2);
+            std::swap(now_cu, nxt_cu);
+            std::swap(buf_idx, nxt_idx);
             --h;
         } while(0);
         if constexpr (sizeof(ValT) >= 2) for (; h > 8; --h) {
@@ -933,9 +933,9 @@ public:
             if (h == 0) break;
             BlockT* nsum_p = get_bv_block_cu(h - 1) + nsum_pos;
             WaveletMatrix2dCu5C_ExclusiveSum<CH_NUM, MAX_BLOCK_X, XYIdxT> <<< wm_num, grid_x, 0, main_stream >>> (nsum_buf_test2, nsum_buf_test, nsum_p, buf_byte_div32, bv_block_byte_div32);
-            swap(nsum_buf_test, nsum_buf_test2);
-            swap(now_cu, nxt_cu);
-            swap(buf_idx, nxt_idx);
+            std::swap(nsum_buf_test, nsum_buf_test2);
+            std::swap(now_cu, nxt_cu);
+            std::swap(buf_idx, nxt_idx);
         }
         if constexpr (sizeof(ValT) >= 2) if (h == 8 || (is_same<ValT, uint32_t>::value && h >= 0)) do {
             using SrcT = uint16_t;
@@ -951,9 +951,9 @@ public:
             if (h == 0) break;
             BlockT* nsum_p = get_bv_block_cu(h - 1) + nsum_pos;
             WaveletMatrix2dCu5C_ExclusiveSum<CH_NUM, MAX_BLOCK_X, XYIdxT> <<< wm_num, grid_x, 0, main_stream >>> (nsum_buf_test2, nsum_buf_test, nsum_p, buf_byte_div32, bv_block_byte_div32);
-            swap(nsum_buf_test, nsum_buf_test2);
-            swap(now_cu, nxt_cu);
-            swap(buf_idx, nxt_idx);
+            std::swap(nsum_buf_test, nsum_buf_test2);
+            std::swap(now_cu, nxt_cu);
+            std::swap(buf_idx, nxt_idx);
             --h;
         } while(0);
         for (; h >= 0; --h) {
@@ -970,9 +970,9 @@ public:
             if (h == 0) break;
             BlockT* nsum_p = get_bv_block_cu(h - 1) + nsum_pos;
             WaveletMatrix2dCu5C_ExclusiveSum<CH_NUM, MAX_BLOCK_X, XYIdxT> <<< wm_num, grid_x, 0, main_stream >>> (nsum_buf_test2, nsum_buf_test, nsum_p, buf_byte_div32, bv_block_byte_div32);
-            swap(nsum_buf_test, nsum_buf_test2);
-            swap(now_cu, nxt_cu);
-            swap(buf_idx, nxt_idx);
+            std::swap(nsum_buf_test, nsum_buf_test2);
+            std::swap(now_cu, nxt_cu);
+            std::swap(buf_idx, nxt_idx);
         }
         {
             const int h = 0;

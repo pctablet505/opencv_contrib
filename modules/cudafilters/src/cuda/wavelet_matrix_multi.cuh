@@ -589,8 +589,8 @@ public:
 
             BlockT* nsum_p = get_bv_block_cu(h - 1) + nsum_pos;
             WaveletMatrixMultiCu4G_ExclusiveSum<MAX_BLOCK_X, IdxType> <<< wm_num, grid_x, 0, main_stream >>> (nsum_zeros_buf2, nsum_zeros_buf, nsum_p, buf_byte_div32, bv_block_byte_div32);
-            swap(nsum_zeros_buf, nsum_zeros_buf2);
-            swap(now_cu, nxt_cu);
+            std::swap(nsum_zeros_buf, nsum_zeros_buf2);
+            std::swap(now_cu, nxt_cu);
         }
         if (h == 8 || (is_same<T, uint16_t>::value && bit_len <= 8 && h == bit_len - 1)) {
             using SrcT = T;
@@ -601,8 +601,8 @@ public:
             if (h == 0) return;
             BlockT* nsum_p = get_bv_block_cu(h - 1) + nsum_pos;
             WaveletMatrixMultiCu4G_ExclusiveSum<MAX_BLOCK_X, IdxType> <<< wm_num, grid_x, 0, main_stream >>> (nsum_zeros_buf2, nsum_zeros_buf, nsum_p, buf_byte_div32, bv_block_byte_div32);
-            swap(nsum_zeros_buf, nsum_zeros_buf2);
-            swap(now_cu, nxt_cu);
+            std::swap(nsum_zeros_buf, nsum_zeros_buf2);
+            std::swap(now_cu, nxt_cu);
             --h;
         }
 
@@ -615,8 +615,8 @@ public:
             if (h == 0) break;
             BlockT* nsum_p = get_bv_block_cu(h - 1) + nsum_pos;
             WaveletMatrixMultiCu4G_ExclusiveSum<MAX_BLOCK_X, IdxType> <<< wm_num, grid_x, 0, main_stream >>> (nsum_zeros_buf2, nsum_zeros_buf, nsum_p, buf_byte_div32, bv_block_byte_div32);
-            swap(nsum_zeros_buf, nsum_zeros_buf2);
-            swap(now_cu, nxt_cu);
+            std::swap(nsum_zeros_buf, nsum_zeros_buf2);
+            std::swap(now_cu, nxt_cu);
         }
     }
 
