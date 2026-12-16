@@ -148,21 +148,24 @@ struct BrdReflect101
 {
     __device__ __forceinline__ static int idx(int i, int len)
     {
+        if (static_cast<unsigned>(i) < static_cast<unsigned>(len))
+            return i;
         if (len <= 1)
             return 0;
-        const int period = 2 * (len - 1);
-        const int m = ::abs(i) % period;
-        return m < len ? m : period - m;
+        const unsigned period = 2u * static_cast<unsigned>(len - 1);
+        const unsigned u = i < 0 ? (0u - static_cast<unsigned>(i)) : static_cast<unsigned>(i);
+        const unsigned m = u % period;
+        return static_cast<int>(m < static_cast<unsigned>(len) ? m : period - m);
     }
 
     __device__ __forceinline__ static int idx_low(int i, int len)
     {
-        return idx(i, len);
+        return i < 0 ? idx(i, len) : i;
     }
 
     __device__ __forceinline__ static int idx_high(int i, int len)
     {
-        return idx(i, len);
+        return i >= len ? idx(i, len) : i;
     }
 };
 
@@ -182,19 +185,24 @@ struct BrdReflect
 {
     __device__ __forceinline__ static int idx(int i, int len)
     {
-        const int period = 2 * len;
-        const int m = (i < 0 ? -i - 1 : i) % period;
-        return m < len ? m : period - 1 - m;
+        if (static_cast<unsigned>(i) < static_cast<unsigned>(len))
+            return i;
+        if (len <= 1)
+            return 0;
+        const unsigned period = 2u * static_cast<unsigned>(len);
+        const unsigned u = i < 0 ? ~static_cast<unsigned>(i) : static_cast<unsigned>(i);
+        const unsigned m = u % period;
+        return static_cast<int>(m < static_cast<unsigned>(len) ? m : period - 1u - m);
     }
 
     __device__ __forceinline__ static int idx_low(int i, int len)
     {
-        return idx(i, len);
+        return i < 0 ? idx(i, len) : i;
     }
 
     __device__ __forceinline__ static int idx_high(int i, int len)
     {
-        return idx(i, len);
+        return i >= len ? idx(i, len) : i;
     }
 };
 
