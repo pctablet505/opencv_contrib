@@ -223,12 +223,80 @@ void cv::cuda::gemm(InputArray _src1, InputArray _src2, double alpha, InputArray
         }
     }
 
-    cublasHandle_t handle;
-    cublasSafeCall( cublasCreate_v2(&handle) );
+    // Reuse a thread-local cuBLAS handle validated via a 1-byte device sentinel so cuda::resetDevice()
+    // or device switches safely recreate the handle without stale-context errors.
+    struct ThreadLocalCublasHandle {
+        int device = -1;
+        void* sentinel = nullptr;
+        cublasHandle_t handle = nullptr;
 
-    cublasSafeCall( cublasSetStream_v2(handle, StreamAccessor::getStream(stream)) );
+        cublasHandle_t acquire(cudaStream_t s) {
+            int curDev = -1;
+            cudaSafeCall(cudaGetDevice(&curDev));
+            bool valid = (handle != nullptr && sentinel != nullptr && device == curDev);
+            if (valid) {
+                cudaPointerAttributes attr;
+                cudaError_t err = cudaPointerGetAttributes(&attr, sentinel);
+                if (err != cudaSuccess || attr.type != cudaMemoryTypeDevice || attr.device != curDev) {
+                    cudaGetLastError();
+                    // Context was reset: do not call cublasDestroy/cudaFree on dead pointers
+                    handle = nullptr;
+                    sentinel = nullptr;
+                    device = -1;
+                    valid = false;
+                }
+            } else if (handle) {
+                // Device changed while previous context may still be live
+                int savedDev = curDev;
+                if (cudaSetDevice(device) == cudaSuccess) {
+                    cublasDestroy_v2(handle);
+                    if (sentinel) cudaFree(sentinel);
+                    cudaSetDevice(savedDev);
+                }
+                cudaGetLastError();
+                handle = nullptr;
+                sentinel = nullptr;
+                device = -1;
+            }
+            if (!valid) {
+                cudaSafeCall(cudaMalloc(&sentinel, 1));
+                cublasStatus_t st = cublasCreate_v2(&handle);
+                if (st != CUBLAS_STATUS_SUCCESS) {
+                    cudaFree(sentinel);
+                    sentinel = nullptr;
+                    handle = nullptr;
+                    cublasSafeCall(st);
+                }
+                device = curDev;
+                cublasSafeCall(cublasSetPointerMode_v2(handle, CUBLAS_POINTER_MODE_HOST));
+            }
+            cublasSafeCall(cublasSetStream_v2(handle, s));
+            return handle;
+        }
 
-    cublasSafeCall( cublasSetPointerMode_v2(handle, CUBLAS_POINTER_MODE_HOST) );
+        ~ThreadLocalCublasHandle() {
+            if (handle || sentinel) {
+                int curDev = -1;
+                if (cudaGetDevice(&curDev) == cudaSuccess && sentinel) {
+                    cudaPointerAttributes attr;
+                    if (cudaPointerGetAttributes(&attr, sentinel) == cudaSuccess &&
+                        attr.type == cudaMemoryTypeDevice && attr.device == device) {
+                        if (device != curDev)
+                            cudaSetDevice(device);
+                        if (handle) cublasDestroy_v2(handle);
+                        cudaFree(sentinel);
+                        if (device != curDev)
+                            cudaSetDevice(curDev);
+                    }
+                }
+                cudaGetLastError();
+                handle = nullptr;
+                sentinel = nullptr;
+            }
+        }
+    };
+    thread_local ThreadLocalCublasHandle tlHandle;
+    cublasHandle_t handle = tlHandle.acquire(StreamAccessor::getStream(stream));
 
     const float alphaf = static_cast<float>(alpha);
     const float betaf = static_cast<float>(beta);
@@ -280,8 +348,6 @@ void cv::cuda::gemm(InputArray _src1, InputArray _src2, double alpha, InputArray
             dst.ptr<cuDoubleComplex>(), static_cast<int>(dst.step / sizeof(cuDoubleComplex))) );
         break;
     }
-
-    cublasSafeCall( cublasDestroy_v2(handle) );
 
     syncOutput(dst, _dst, stream);
 #endif
