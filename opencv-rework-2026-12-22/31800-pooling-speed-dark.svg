@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 379" width="640" height="379" role="img" aria-label="Time of one global pooling layer on 5.x and with this PR for 4 input shapes: 1.1 to 3.1 times faster." font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<title>Time of one global pooling layer on 5.x and with this PR for 4 input shapes: 1.1 to 3.1 times faster.</title>
+<rect width="640" height="379" rx="6" fill="#0d1117"/>
+<circle cx="26.0" cy="19.0" r="6.0" fill="#8b949e"/>
+<text x="38.0" y="24.0" text-anchor="start" font-size="14" fill="#f0f6fc" font-weight="600">5.x</text>
+<circle cx="82.0" cy="19.0" r="6.0" fill="#4493f8"/>
+<text x="94.0" y="24.0" text-anchor="start" font-size="14" fill="#f0f6fc" font-weight="600">this PR</text>
+<text x="620.0" y="50.0" text-anchor="end" font-size="13" fill="#9198a1">speedup</text>
+<line x1="244.0" y1="58.0" x2="244.0" y2="329.0" stroke="#21262d" stroke-width="1.0"/>
+<text x="244.0" y="346.0" text-anchor="middle" font-size="12" fill="#9198a1">0</text>
+<line x1="321.0" y1="58.0" x2="321.0" y2="329.0" stroke="#21262d" stroke-width="1.0"/>
+<text x="321.0" y="346.0" text-anchor="middle" font-size="12" fill="#9198a1">10</text>
+<line x1="398.0" y1="58.0" x2="398.0" y2="329.0" stroke="#21262d" stroke-width="1.0"/>
+<text x="398.0" y="346.0" text-anchor="middle" font-size="12" fill="#9198a1">20</text>
+<line x1="475.0" y1="58.0" x2="475.0" y2="329.0" stroke="#21262d" stroke-width="1.0"/>
+<text x="475.0" y="346.0" text-anchor="middle" font-size="12" fill="#9198a1">30</text>
+<line x1="552.0" y1="58.0" x2="552.0" y2="329.0" stroke="#21262d" stroke-width="1.0"/>
+<text x="552.0" y="346.0" text-anchor="middle" font-size="12" fill="#9198a1">40</text>
+<text x="398.0" y="367.0" text-anchor="middle" font-size="13" fill="#9198a1">µs per forward() of one global pooling layer, FP32</text>
+<text x="20.0" y="83.0" text-anchor="start" font-size="14" fill="#f0f6fc" font-weight="600">[1, 2048, 7, 7]</text>
+<text x="228.0" y="83.0" text-anchor="end" font-size="13" fill="#9198a1">average</text>
+<line x1="331.8" y1="78.0" x2="343.3" y2="78.0" stroke="#484f58" stroke-width="2.5"/>
+<circle cx="343.3" cy="78.0" r="6" fill="#8b949e" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="331.8" cy="78.0" r="6" fill="#4493f8" stroke="#0d1117" stroke-width="1.5"/>
+<text x="620.0" y="83.0" text-anchor="end" font-size="14" fill="#f0f6fc" font-weight="700">1.13×</text>
+<text x="228.0" y="110.0" text-anchor="end" font-size="13" fill="#9198a1">max</text>
+<line x1="331.0" y1="105.0" x2="341.8" y2="105.0" stroke="#484f58" stroke-width="2.5"/>
+<circle cx="341.8" cy="105.0" r="6" fill="#8b949e" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="331.0" cy="105.0" r="6" fill="#4493f8" stroke="#0d1117" stroke-width="1.5"/>
+<text x="620.0" y="110.0" text-anchor="end" font-size="14" fill="#f0f6fc" font-weight="700">1.12×</text>
+<text x="20.0" y="151.0" text-anchor="start" font-size="14" fill="#f0f6fc" font-weight="600">[1, 512, 28, 28]</text>
+<text x="228.0" y="151.0" text-anchor="end" font-size="13" fill="#9198a1">average</text>
+<line x1="327.9" y1="146.0" x2="380.3" y2="146.0" stroke="#484f58" stroke-width="2.5"/>
+<circle cx="380.3" cy="146.0" r="6" fill="#8b949e" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="327.9" cy="146.0" r="6" fill="#4493f8" stroke="#0d1117" stroke-width="1.5"/>
+<text x="620.0" y="151.0" text-anchor="end" font-size="14" fill="#f0f6fc" font-weight="700">1.6×</text>
+<text x="228.0" y="178.0" text-anchor="end" font-size="13" fill="#9198a1">max</text>
+<line x1="327.2" y1="173.0" x2="367.2" y2="173.0" stroke="#484f58" stroke-width="2.5"/>
+<circle cx="367.2" cy="173.0" r="6" fill="#8b949e" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="327.2" cy="173.0" r="6" fill="#4493f8" stroke="#0d1117" stroke-width="1.5"/>
+<text x="620.0" y="178.0" text-anchor="end" font-size="14" fill="#f0f6fc" font-weight="700">1.5×</text>
+<text x="20.0" y="219.0" text-anchor="start" font-size="14" fill="#f0f6fc" font-weight="600">[4, 256, 112, 112]</text>
+<text x="228.0" y="219.0" text-anchor="end" font-size="13" fill="#9198a1">average</text>
+<line x1="379.5" y1="214.0" x2="527.4" y2="214.0" stroke="#484f58" stroke-width="2.5"/>
+<circle cx="527.4" cy="214.0" r="6" fill="#8b949e" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="379.5" cy="214.0" r="6" fill="#4493f8" stroke="#0d1117" stroke-width="1.5"/>
+<text x="620.0" y="219.0" text-anchor="end" font-size="14" fill="#f0f6fc" font-weight="700">2.1×</text>
+<text x="228.0" y="246.0" text-anchor="end" font-size="13" fill="#9198a1">max</text>
+<line x1="381.1" y1="241.0" x2="474.2" y2="241.0" stroke="#484f58" stroke-width="2.5"/>
+<circle cx="474.2" cy="241.0" r="6" fill="#8b949e" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="381.1" cy="241.0" r="6" fill="#4493f8" stroke="#0d1117" stroke-width="1.5"/>
+<text x="620.0" y="246.0" text-anchor="end" font-size="14" fill="#f0f6fc" font-weight="700">1.7×</text>
+<text x="20.0" y="287.0" text-anchor="start" font-size="14" fill="#f0f6fc" font-weight="600">[1, 32, 112, 112]</text>
+<text x="228.0" y="287.0" text-anchor="end" font-size="13" fill="#9198a1">average</text>
+<line x1="330.2" y1="282.0" x2="515.0" y2="282.0" stroke="#484f58" stroke-width="2.5"/>
+<circle cx="515.0" cy="282.0" r="6" fill="#8b949e" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="330.2" cy="282.0" r="6" fill="#4493f8" stroke="#0d1117" stroke-width="1.5"/>
+<text x="620.0" y="287.0" text-anchor="end" font-size="14" fill="#f0f6fc" font-weight="700">3.1×</text>
+<text x="228.0" y="314.0" text-anchor="end" font-size="13" fill="#9198a1">max</text>
+<line x1="332.6" y1="309.0" x2="466.5" y2="309.0" stroke="#484f58" stroke-width="2.5"/>
+<circle cx="466.5" cy="309.0" r="6" fill="#8b949e" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="332.6" cy="309.0" r="6" fill="#4493f8" stroke="#0d1117" stroke-width="1.5"/>
+<text x="620.0" y="314.0" text-anchor="end" font-size="14" fill="#f0f6fc" font-weight="700">2.5×</text>
+</svg>

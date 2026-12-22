@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 196" width="640" height="196" role="img" aria-label="Threads per row by row length. Up to 64 elements: 8 threads. With fewer than 1024 rows, 32 threads up to 256 elements and 256 above. With 1024 rows or more, 32 threads up to 16384 elements and 256 above." font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<title>Threads per row by row length. Up to 64 elements: 8 threads. With fewer than 1024 rows, 32 threads up to 256 elements and 256 above. With 1024 rows or more, 32 threads up to 16384 elements and 256 above.</title>
+<rect width="640" height="196" rx="6" fill="#0d1117"/>
+<text x="20.0" y="26.0" text-anchor="start" font-size="14" fill="#f0f6fc" font-weight="600">fewer than 1024 rows</text>
+<rect x="21.0" y="36.0" width="198.0" height="30.0" rx="4" fill="#0c2d6b"/>
+<text x="120.0" y="56.0" text-anchor="middle" font-size="14" fill="#f0f6fc" font-weight="600" data-fit="194">8 threads</text>
+<rect x="221.0" y="36.0" width="64.7" height="30.0" rx="4" fill="#1158c7"/>
+<text x="253.3" y="56.0" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="600" data-fit="61">32</text>
+<rect x="287.7" y="36.0" width="331.3" height="30.0" rx="4" fill="#79c0ff"/>
+<text x="453.3" y="56.0" text-anchor="middle" font-size="14" fill="#0d1117" font-weight="600" data-fit="327">256 threads</text>
+<text x="20.0" y="94.0" text-anchor="start" font-size="14" fill="#f0f6fc" font-weight="600">1024 rows or more</text>
+<rect x="21.0" y="104.0" width="198.0" height="30.0" rx="4" fill="#0c2d6b"/>
+<text x="120.0" y="124.0" text-anchor="middle" font-size="14" fill="#f0f6fc" font-weight="600" data-fit="194">8 threads</text>
+<rect x="221.0" y="104.0" width="264.7" height="30.0" rx="4" fill="#1158c7"/>
+<text x="353.3" y="124.0" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="600" data-fit="261">32 threads</text>
+<rect x="487.7" y="104.0" width="131.3" height="30.0" rx="4" fill="#79c0ff"/>
+<text x="553.3" y="124.0" text-anchor="middle" font-size="14" fill="#0d1117" font-weight="600" data-fit="127">256 threads</text>
+<line x1="20.0" y1="150.0" x2="620.0" y2="150.0" stroke="#484f58" stroke-width="1.5"/>
+<line x1="207.2" y1="150.0" x2="207.2" y2="155.0" stroke="#484f58" stroke-width="1.5"/>
+<text x="207.2" y="170.0" text-anchor="middle" font-size="12" fill="#9198a1">7x7</text>
+<line x1="273.8" y1="150.0" x2="273.8" y2="155.0" stroke="#484f58" stroke-width="1.5"/>
+<text x="273.8" y="170.0" text-anchor="middle" font-size="12" fill="#9198a1">14x14</text>
+<line x1="340.5" y1="150.0" x2="340.5" y2="155.0" stroke="#484f58" stroke-width="1.5"/>
+<text x="340.5" y="170.0" text-anchor="middle" font-size="12" fill="#9198a1">28x28</text>
+<line x1="407.2" y1="150.0" x2="407.2" y2="155.0" stroke="#484f58" stroke-width="1.5"/>
+<text x="407.2" y="170.0" text-anchor="middle" font-size="12" fill="#9198a1">56x56</text>
+<line x1="473.8" y1="150.0" x2="473.8" y2="155.0" stroke="#484f58" stroke-width="1.5"/>
+<text x="473.8" y="170.0" text-anchor="middle" font-size="12" fill="#9198a1">112x112</text>
+<line x1="540.5" y1="150.0" x2="540.5" y2="155.0" stroke="#484f58" stroke-width="1.5"/>
+<text x="540.5" y="170.0" text-anchor="middle" font-size="12" fill="#9198a1">224x224</text>
+<text x="320.0" y="190.0" text-anchor="middle" font-size="13" fill="#9198a1">elements in one row, here as the image size in global pooling</text>
+</svg>
