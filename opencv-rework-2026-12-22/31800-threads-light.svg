@@ -4,15 +4,23 @@
 <text x="20.0" y="26.0" text-anchor="start" font-size="14" fill="#1f2328" font-weight="600">fewer than 1024 rows</text>
 <rect x="21.0" y="36.0" width="198.0" height="30.0" rx="4" fill="#b6e3ff"/>
 <text x="120.0" y="56.0" text-anchor="middle" font-size="14" fill="#1f2328" font-weight="600" data-fit="194">8 threads</text>
+<text x="220.0" y="28.0" text-anchor="middle" font-size="12" fill="#59636e">64</text>
+<line x1="220.0" y1="31.0" x2="220.0" y2="36.0" stroke="#59636e" stroke-width="1"/>
 <rect x="221.0" y="36.0" width="64.7" height="30.0" rx="4" fill="#54aeff"/>
 <text x="253.3" y="56.0" text-anchor="middle" font-size="14" fill="#1f2328" font-weight="600" data-fit="61">32</text>
+<text x="286.7" y="28.0" text-anchor="middle" font-size="12" fill="#59636e">256</text>
+<line x1="286.7" y1="31.0" x2="286.7" y2="36.0" stroke="#59636e" stroke-width="1"/>
 <rect x="287.7" y="36.0" width="331.3" height="30.0" rx="4" fill="#0969da"/>
 <text x="453.3" y="56.0" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="600" data-fit="327">256 threads</text>
 <text x="20.0" y="94.0" text-anchor="start" font-size="14" fill="#1f2328" font-weight="600">1024 rows or more</text>
 <rect x="21.0" y="104.0" width="198.0" height="30.0" rx="4" fill="#b6e3ff"/>
 <text x="120.0" y="124.0" text-anchor="middle" font-size="14" fill="#1f2328" font-weight="600" data-fit="194">8 threads</text>
+<text x="220.0" y="96.0" text-anchor="middle" font-size="12" fill="#59636e">64</text>
+<line x1="220.0" y1="99.0" x2="220.0" y2="104.0" stroke="#59636e" stroke-width="1"/>
 <rect x="221.0" y="104.0" width="264.7" height="30.0" rx="4" fill="#54aeff"/>
 <text x="353.3" y="124.0" text-anchor="middle" font-size="14" fill="#1f2328" font-weight="600" data-fit="261">32 threads</text>
+<text x="486.7" y="96.0" text-anchor="middle" font-size="12" fill="#59636e">16384</text>
+<line x1="486.7" y1="99.0" x2="486.7" y2="104.0" stroke="#59636e" stroke-width="1"/>
 <rect x="487.7" y="104.0" width="131.3" height="30.0" rx="4" fill="#0969da"/>
 <text x="553.3" y="124.0" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="600" data-fit="127">256 threads</text>
 <line x1="20.0" y1="150.0" x2="620.0" y2="150.0" stroke="#adb4bc" stroke-width="1.5"/>
@@ -28,5 +36,5 @@
 <text x="473.8" y="170.0" text-anchor="middle" font-size="12" fill="#59636e">112x112</text>
 <line x1="540.5" y1="150.0" x2="540.5" y2="155.0" stroke="#adb4bc" stroke-width="1.5"/>
 <text x="540.5" y="170.0" text-anchor="middle" font-size="12" fill="#59636e">224x224</text>
-<text x="320.0" y="190.0" text-anchor="middle" font-size="13" fill="#59636e">elements in one row, here as the image size in global pooling</text>
+<text x="320.0" y="190.0" text-anchor="middle" font-size="13" fill="#59636e">elements in one row (height x width in global pooling)</text>
 </svg>

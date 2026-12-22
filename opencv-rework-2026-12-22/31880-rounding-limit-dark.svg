@@ -41,7 +41,7 @@
 <circle cx="521.0" cy="128.0" r="4" fill="#f0f6fc" stroke="#0d1117" stroke-width="1.5"/>
 <text x="116.4" y="59.0" text-anchor="middle" font-size="13" fill="#f0f6fc" font-weight="600">rounding noise,</text>
 <text x="116.4" y="75.0" text-anchor="middle" font-size="13" fill="#f0f6fc">must become 0</text>
-<text x="381.8" y="62.0" text-anchor="middle" font-size="13" fill="#ff7b72">4.x also turns these into 0</text>
+<text x="381.8" y="62.0" text-anchor="middle" font-size="13" fill="#ff7b72">only 4.x turns these into 0</text>
 <text x="513.9" y="92.0" text-anchor="end" font-size="13" fill="#f0f6fc" font-weight="600">real differences,</text>
 <text x="513.9" y="108.0" text-anchor="end" font-size="13" fill="#f0f6fc">must stay</text>
 </svg>

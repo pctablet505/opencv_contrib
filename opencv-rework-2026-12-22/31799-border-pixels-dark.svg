@@ -116,5 +116,4 @@
 <line x1="417.4" y1="28.0" x2="417.4" y2="152.0" stroke="#f0f6fc" stroke-width="1.5"/>
 <text x="82.0" y="168.0" text-anchor="start" font-size="13" fill="#9198a1">number: the pixel that is read</text>
 <text x="278.0" y="168.0" text-anchor="start" font-size="13" fill="#ff7b72" font-weight="600">red: wrong</text>
-<text x="623.8" y="168.0" text-anchor="end" font-size="13" fill="#9198a1">this PR reads the same as the CPU</text>
 </svg>
