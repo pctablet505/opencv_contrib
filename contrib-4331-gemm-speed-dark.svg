@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" viewBox="0 0 760 410" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="760" height="410" fill="#0d1117" rx="8"/>
+  <text x="20" y="30" fill="#e6edf3" font-size="16" font-weight="600">cv::cuda::gemm() median time per call (default stream, log scale)</text>
+  <text x="20" y="50" fill="#8b949e" font-size="12">RTX PRO 6000 Blackwell, CUDA 13.2, 100 samples per case — lower is faster</text>
+  <rect x="520" y="18" width="12" height="12" rx="2" fill="#8b949e"/>
+  <text x="537" y="28" fill="#e6edf3" font-size="12">5.x</text>
+  <rect x="580" y="18" width="12" height="12" rx="2" fill="#58a6ff"/>
+  <text x="597" y="28" fill="#e6edf3" font-size="12">This PR (1 handle/ctx)</text>
+  <line x1="153.5" y1="66" x2="153.5" y2="372" stroke="#30363d" stroke-width="1"/>
+  <text x="153.5" y="390" fill="#8b949e" font-size="11" text-anchor="middle">5 µs</text>
+  <line x1="210.9" y1="66" x2="210.9" y2="372" stroke="#30363d" stroke-width="1"/>
+  <text x="210.9" y="390" fill="#8b949e" font-size="11" text-anchor="middle">10 µs</text>
+  <line x1="268.4" y1="66" x2="268.4" y2="372" stroke="#30363d" stroke-width="1"/>
+  <text x="268.4" y="390" fill="#8b949e" font-size="11" text-anchor="middle">20 µs</text>
+  <line x1="344.3" y1="66" x2="344.3" y2="372" stroke="#30363d" stroke-width="1"/>
+  <text x="344.3" y="390" fill="#8b949e" font-size="11" text-anchor="middle">50 µs</text>
+  <line x1="401.7" y1="66" x2="401.7" y2="372" stroke="#30363d" stroke-width="1"/>
+  <text x="401.7" y="390" fill="#8b949e" font-size="11" text-anchor="middle">100 µs</text>
+  <line x1="459.2" y1="66" x2="459.2" y2="372" stroke="#30363d" stroke-width="1"/>
+  <text x="459.2" y="390" fill="#8b949e" font-size="11" text-anchor="middle">200 µs</text>
+  <line x1="535.1" y1="66" x2="535.1" y2="372" stroke="#30363d" stroke-width="1"/>
+  <text x="535.1" y="390" fill="#8b949e" font-size="11" text-anchor="middle">500 µs</text>
+  <line x1="592.6" y1="66" x2="592.6" y2="372" stroke="#30363d" stroke-width="1"/>
+  <text x="592.6" y="390" fill="#8b949e" font-size="11" text-anchor="middle">1 ms</text>
+  <line x1="650.0" y1="66" x2="650.0" y2="372" stroke="#30363d" stroke-width="1"/>
+  <text x="650.0" y="390" fill="#8b949e" font-size="11" text-anchor="middle">2 ms</text>
+  <text x="125" y="92" fill="#e6edf3" font-size="12" text-anchor="end">16×16 FP32</text>
+  <rect x="135" y="75" width="220.7" height="12" rx="2" fill="#8b949e"/>
+  <text x="360.7" y="85" fill="#8b949e" font-size="11">57.4 µs</text>
+  <rect x="135" y="90" width="47.8" height="12" rx="2" fill="#58a6ff"/>
+  <text x="187.8" y="100" fill="#e6edf3" font-size="11" font-weight="600">7.1 µs</text>
+  <text x="742" y="93" fill="#3fb950" font-size="12" font-weight="600" text-anchor="end">8.06×</text>
+  <text x="125" y="130" fill="#e6edf3" font-size="12" text-anchor="end">16×16 FP64</text>
+  <rect x="135" y="113" width="226.6" height="12" rx="2" fill="#8b949e"/>
+  <text x="366.6" y="123" fill="#8b949e" font-size="11">61.6 µs</text>
+  <rect x="135" y="128" width="83.0" height="12" rx="2" fill="#58a6ff"/>
+  <text x="223.0" y="138" fill="#e6edf3" font-size="11" font-weight="600">10.9 µs</text>
+  <text x="742" y="131" fill="#3fb950" font-size="12" font-weight="600" text-anchor="end">5.66×</text>
+  <text x="125" y="168" fill="#e6edf3" font-size="12" text-anchor="end">64×64 FP32</text>
+  <rect x="135" y="151" width="224.6" height="12" rx="2" fill="#8b949e"/>
+  <text x="364.6" y="161" fill="#8b949e" font-size="11">60.1 µs</text>
+  <rect x="135" y="166" width="70.2" height="12" rx="2" fill="#58a6ff"/>
+  <text x="210.2" y="176" fill="#e6edf3" font-size="11" font-weight="600">9.3 µs</text>
+  <text x="742" y="169" fill="#3fb950" font-size="12" font-weight="600" text-anchor="end">6.45×</text>
+  <text x="125" y="206" fill="#e6edf3" font-size="12" text-anchor="end">64×64 FP64</text>
+  <rect x="135" y="189" width="239.1" height="12" rx="2" fill="#8b949e"/>
+  <text x="379.1" y="199" fill="#8b949e" font-size="11">71.6 µs</text>
+  <rect x="135" y="204" width="136.1" height="12" rx="2" fill="#58a6ff"/>
+  <text x="276.1" y="214" fill="#e6edf3" font-size="11" font-weight="600">20.7 µs</text>
+  <text x="742" y="207" fill="#3fb950" font-size="12" font-weight="600" text-anchor="end">3.47×</text>
+  <text x="125" y="244" fill="#e6edf3" font-size="12" text-anchor="end">256×256 FP32</text>
+  <rect x="135" y="227" width="227.2" height="12" rx="2" fill="#8b949e"/>
+  <text x="367.2" y="237" fill="#8b949e" font-size="11">62.0 µs</text>
+  <rect x="135" y="242" width="81.4" height="12" rx="2" fill="#58a6ff"/>
+  <text x="221.4" y="252" fill="#e6edf3" font-size="11" font-weight="600">10.7 µs</text>
+  <text x="742" y="245" fill="#3fb950" font-size="12" font-weight="600" text-anchor="end">5.80×</text>
+  <text x="125" y="282" fill="#e6edf3" font-size="12" text-anchor="end">256×256 FP64</text>
+  <rect x="135" y="265" width="300.8" height="12" rx="2" fill="#8b949e"/>
+  <text x="440.8" y="275" fill="#8b949e" font-size="11">150.9 µs</text>
+  <rect x="135" y="280" width="223.9" height="12" rx="2" fill="#58a6ff"/>
+  <text x="363.9" y="290" fill="#e6edf3" font-size="11" font-weight="600">59.6 µs</text>
+  <text x="742" y="283" fill="#3fb950" font-size="12" font-weight="600" text-anchor="end">2.53×</text>
+  <text x="125" y="320" fill="#e6edf3" font-size="12" text-anchor="end">1024×1024 FP32</text>
+  <rect x="135" y="303" width="302.6" height="12" rx="2" fill="#8b949e"/>
+  <text x="442.6" y="313" fill="#8b949e" font-size="11">154.1 µs</text>
+  <rect x="135" y="318" width="203.3" height="12" rx="2" fill="#58a6ff"/>
+  <text x="343.3" y="328" fill="#e6edf3" font-size="11" font-weight="600">46.5 µs</text>
+  <text x="742" y="321" fill="#3fb950" font-size="12" font-weight="600" text-anchor="end">3.31×</text>
+  <text x="125" y="358" fill="#e6edf3" font-size="12" text-anchor="end">1024×1024 FP64</text>
+  <rect x="135" y="341" width="482.5" height="12" rx="2" fill="#8b949e"/>
+  <text x="622.5" y="351" fill="#8b949e" font-size="11">1351.9 µs</text>
+  <rect x="135" y="356" width="477.2" height="12" rx="2" fill="#58a6ff"/>
+  <text x="617.2" y="366" fill="#e6edf3" font-size="11" font-weight="600">1267.0 µs</text>
+  <text x="742" y="359" fill="#3fb950" font-size="12" font-weight="600" text-anchor="end">1.07×</text>
+</svg>
